@@ -10,7 +10,7 @@ $DATABASE_INSTALL = array(
            "CREATE TABLE {$CFG->dbprefix}gradebook_upload (
             `id` BIGINT NOT NULL AUTO_INCREMENT,
             `link_id` INT NOT NULL,
-            `user_id` INT NOT NULL,
+            `site_id` INT NOT NULL,
             `gradebook_id` INT,
             `gradebook_name` VARCHAR(255),
             `scheduled_date` DATETIME,
@@ -30,12 +30,19 @@ $DATABASE_INSTALL = array(
 $DATABASE_UPGRADE = function($oldversion) {
     global $CFG, $PDOX;
 
-    // if ( ! $PDOX->columnExists('thumb_id', "{$CFG->dbprefix}gradebook_upload") ) {
-    //     $sql= "ALTER TABLE {$CFG->dbprefix}gradebook_upload ADD thumb_id INTEGER NULL";
-    //     echo("Upgrading: ".$sql."<br/>\n");
-    //     error_log("Upgrading: ".$sql);
-    //     $q = $PDOX->queryDie($sql);
-    // }
+    if ( ! $PDOX->columnExists('site_id', "{$CFG->dbprefix}gradebook_upload") ) {
+        $sql= "ALTER TABLE {$CFG->dbprefix}gradebook_upload ADD INT NOT NULL AFTER `link_id`";
+        echo("Upgrading: ".$sql."<br/>\n");
+        error_log("Upgrading: ".$sql);
+        $q = $PDOX->queryDie($sql);
+    }
+
+    if ($PDOX->columnExists('user_id', "{$CFG->dbprefix}gradebook_upload") ) {
+        $sql= "ALTER TABLE {$CFG->dbprefix}gradebook_upload DROP COLUMN `user_id`, DROP INDEX `idx_user_id`;";
+        echo("Upgrading: ".$sql."<br/>\n");
+        error_log("Upgrading: ".$sql);
+        $q = $PDOX->queryDie($sql);
+    }
 
     return 202608061056;
 };

@@ -5,7 +5,52 @@
 <script type="text/javascript">
     jQuery.fn.exists = function(){ return this.length > 0; }
 
-    $(function() {
+    function testPath(url, callback, display = false) {
+        let id = url.replace(/\//g, '_');
+        $('.d2l-page-main-padding').append(`<div id="${id}">Loading ...</div>`);
+        $.ajax({
+            url: `{{ $get_url }}&path=${url}`,
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    body = display ? '<pre>' + JSON.stringify(response, null, 2) + '</pre>' : '';
+                    $(`#${id}`).html('<div class="alert alert-success">Success ' + id + ': ' + response.msg + body + '</div>');
 
+                    if (callback && typeof callback === 'function') {
+                        callback(response);
+                    }
+                } else {
+                    $(`#${id}`).html('<div class="alert alert-danger">Error: ' + response.msg + '</div>');
+                }
+            },
+            error: function(xhr, status, error) {
+                $(`#${id}`).html('<div class="alert alert-danger">AJAX Error: ' + error + '</div>');
+            }
+        });
+    }
+
+    $(function() {
+        let fetch_grades = function(callback) {
+            testPath('grades', false, callback);
+        };
+        let fetch_grade_setup = function(callback) {
+            testPath('grades/setup', callback);
+        };
+        let fetch_grade_categories = function(callback) {
+            testPath('grades/categories', callback);
+        };
+        let fetch_grade_values = function(callback) {
+            testPath('grades/726/values', callback);
+        };
+        let fetch_grade_exemptions = function(callback) {
+            testPath('grades/726/exemptions', callback);
+        };
+        let fetch_health = function(callback) {
+            testPath('health', callback, true);
+        };
+
+        // fetch_grades(() => fetch_grade_setup(() => fetch_grade_categories(() => fetch_grade_values(() => fetch_grade_exemptions()))));
+        fetch_health();
     });
 </script>

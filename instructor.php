@@ -29,13 +29,21 @@ $menu = false; // We are not using a menu
 
 $EID = $LAUNCH->ltiRawParameter('ext_d2l_username', $LAUNCH->ltiRawParameter('lis_person_sourcedid', $USER->id));
 $context = [
-    'instructor' => $USER->instructor,
-    'EID'        => $EID,
-    'context_id' => $CONTEXT->id,
-    'styles'     => [ addSession('static/css/d2l.min.css'), addSession('static/css/app.min.css') ],
+    'context_id' => $CONTEXT->id, # Context ID - Tsugi identifier of site
+
+    'instructor' => $USER->instructor, # is Lecturer/Instructor
+    'EID'        => $EID, # Staff number
+    'middleware_url'  => $tool['middleware_url'], # D2L Middleware URL
+    'd2l_url'         => $tool['d2l_url'], # D2L URL
+
+    'site_id'    => $LAUNCH->ltiRawParameter('context_id'), # Amathuba Site ID
+    'site_title' => $LAUNCH->ltiRawParameter('context_title'), # Amathuba Site Title
+
+    'styles'     => [ addSession('static/css/app.min.css') ],
     'component_scripts' => [ ],
     'scripts'    => [ addSession('static/js/size.controller.min.js') ],
-    'process_url' => addSession( str_replace("\\","/",$CFG->getCurrentFileUrl('actions/process.php')) )
+    'process_url' => addSession( str_replace("\\","/",$CFG->getCurrentFileUrl('actions/process.php')) ),
+    'get_url' => addSession( str_replace("\\","/",$CFG->getCurrentFileUrl('actions/fetch.php')) )
 ];
 
 if (!$USER->instructor) {
