@@ -5,7 +5,7 @@
             <div style="position: relative;">
 
                 <h1 class="page-title">
-                    Upload Gradebook
+                    Mid-term Grades
                 </h1>
 
             </div>
@@ -19,12 +19,15 @@
 
             <!-- Description -->
             <div class="group-description">
-                Description of task <small>(url: {{ $d2l_url }})</small>.
+                <p>Manage how <a href="https://{{ $d2l_url }}/d2l/lms/grades/index.d2l?ou={{ $site_id }}">Grades</a> are uploaded to PeopleSoft mid-term grades.</p>
+                <ul>
+                    <li>If your faculty has requested automatic upload, the <strong>Final Calculated Grade</strong> in your gradebook will be uploaded to PeopleSoft on the date provided by the faculty.</li>
+                    <li>If you want Amathuba to update your mid-term grade in PeopleSoft on a specific date, choose one of the options below.</li>
+                    <li>If you do not want Amathuba to update the PeopleSoft mid-term grade, no further action is required.</li>
+                </ul>
             </div>
 
-            <!-- Groups -->
-            <div class="groups-table-wrapper">
-
+            <!--div class="groups-table-wrapper">
                 <table class="groups-table">
 
                     <thead>
@@ -82,8 +85,219 @@
                     </tbody>
 
                 </table>
+            </div-->
+
+            <div class="radio-group">
+                <label class="d2l-input-label">Choose how the Amathuba Gradebook will update PeopleSoft mid-term grades:</label>
+
+                <!-- Selected -->
+                <label class="radio-option">
+                    <span class="radio-control">
+                        <input type="radio" name="bread" value="baguette" checked>
+                        <span class="radio-button" aria-hidden="true"></span>
+                    </span>
+
+                    <span class="radio-content">
+                        <span class="radio-label">Not enabled</span>
+                    </span>
+                </label>
+
+                <!-- Normal / unselected -->
+                <label class="radio-option">
+                    <span class="radio-control">
+                        <input
+                            type="radio"
+                            name="bread"
+                            value="whole-wheat"
+                        >
+                        <span class="radio-button" aria-hidden="true"></span>
+                    </span>
+
+                    <span class="radio-content">
+                        <span class="radio-label">Calculated Grade</span>
+                        <span class="radio-description">
+                            The grade will be calculated based on the grades entered in the Amathuba Gradebook.
+                        </span>
+                    </span>
+                </label>
+
+                <!-- Disabled -->
+                <label class="radio-option radio-option--disabled">
+                    <span
+                        class="radio-control radio-control--disabled"
+                        tabindex="0"
+                        aria-describedby="baguette-disabled-tooltip">
+                        <input
+                            type="radio"
+                            name="bread"
+                            value="baguette-disabled"
+                            disabled>
+                        <span class="radio-button" aria-hidden="true"></span>
+
+                        <span
+                            id="baguette-disabled-tooltip"
+                            class="radio-tooltip"
+                            role="tooltip">
+                            This option is currently unavailable.
+                        </span>
+                    </span>
+
+                    <span class="radio-content">
+                        <span class="radio-label">Baguette</span>
+                    </span>
+                </label>
+
+
+                <!-- Normal -->
+                <label class="radio-option">
+                    <span class="radio-control">
+                        <input
+                            type="radio"
+                            name="bread"
+                            value="marble-rye"
+                        >
+                        <span class="radio-button" aria-hidden="true"></span>
+                    </span>
+
+                    <span class="radio-content">
+                        <span class="radio-label">Marble Rye</span>
+                        <span class="radio-description">
+                            Characterized by its distinctive appearance, achieved by weaving together light and dark rye dough.
+                        </span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="d2l-button-container">
+                <!-- Normal Button -->
+                <button type="button" class="btn d2l-btn d2l-btn-normal">Normal Button</button>
+
+                <!-- Primary Button -->
+                <button type="button" class="btn d2l-btn d2l-btn-primary">Primary Button</button>
+
+                <!-- Disabled Button -->
+                <button type="button" class="btn d2l-btn d2l-btn-normal" disabled>Disabled Button</button>
+
+                <!-- Icon Button -->
+                <button type="button" class="btn d2l-btn d2l-btn-icon" data-toggle="modal" data-target="#infoModal">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" preserveAspectRatio="xMidYMid meet" focusable="false">
+                        <path d="M9 0a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 16a1 1 0 1 1 1-1 1 1 0 0 1-1 1zm1-4.1v.1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1 3 3 0 1 0-3-3 1 1 0 0 1-2 0 5 5 0 1 1 6 4.9z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Dropdown Wrapper (Needs relative positioning) -->
+            <div class="d2l-dropdown-wrapper">
+
+                <!-- The Trigger Button -->
+                <!-- Reusing the .d2l-btn styles from the previous step -->
+                <button type="button"
+                    class="btn d2l-btn d2l-btn-normal d2l-dropdown-trigger"
+                        id="dropdownTrigger"
+                        aria-haspopup="true"
+                        aria-expanded="false">
+                    Open it!
+                </button>
+
+                <!-- The Dropdown Menu (Hidden by default) -->
+                <div class="d2l-dropdown-menu" id="dropdownMenu" role="menu">
+                    <!-- The little arrow pointing up -->
+                    <div class="d2l-dropdown-arrow"></div>
+
+                    <!-- Content Area -->
+                    <div class="d2l-dropdown-content">
+                        <a href="#" class="d2l-dropdown-link">Google</a>
+
+                        <p class="d2l-dropdown-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+
+                        <a href="#" class="d2l-dropdown-link">D2L</a>
+                    </div>
+                </div>
 
             </div>
+
+             <!-- Date Picker Wrapper -->
+            <div class="d2l-datepicker-wrapper">
+
+                <!-- The Trigger Input -->
+                <div class="d2l-input-text-container d2l-datepicker-trigger" id="datepickerTrigger" tabindex="0">
+                    <input type="text" class="d2l-input d2l-datepicker-input" id="dateInput" placeholder="M/D/YYYY" readonly/>
+                    <span class="d2l-input-icon d2l-input-inside-before">
+                        <svg class="d2l-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" preserveAspectRatio="xMidYMid meet" focusable="false">
+                            <path d="M17 3h-3V1a1 1 0 0 0-2 0v2H6V1a1 1 0 0 0-2 0v2H1a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 13H2V9h14v7z"></path>
+                        </svg>
+                    </span>
+                </div>
+
+                <!-- The Dropdown Calendar -->
+                <div class="d2l-dropdown-menu d2l-datepicker-menu" id="datepickerMenu">
+                    <div class="d2l-dropdown-arrow"></div>
+
+                    <!-- Calendar Header -->
+                    <div class="d2l-datepicker-header">
+                        <button type="button" class="d2l-nav-btn d2l-datepicker-prev" id="prevMonthBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="d2l-month-year" id="monthYearLabel">September 2026</span>
+                        <button type="button" class="d2l-nav-btn d2l-datepicker-next" id="nextMonthBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="d2l-calendar-grid" id="calendarGrid">
+                        <!-- Javascript will populate this -->
+                    </div>
+
+                    <!-- Calendar Footer -->
+                    <div class="d2l-datepicker-footer">
+                        <button type="button" class="d2l-btn d2l-btn-normal d2l-footer-btn d2l-datepicker-today" id="todayBtn">Today</button>
+                        <button type="button" class="d2l-btn d2l-btn-normal d2l-footer-btn d2l-datepicker-clear" id="clearBtn">Clear</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d2l-skeletize">
+				<select aria-label="Choose a dinosaur:" class="d2l-input-select" aria-invalid="false">
+					<option>Tyrannosaurus</option>
+					<option>Velociraptor</option>
+					<option>Deinonychus</option>
+				</select>
+			</div>
+
+
+            <!-- Bootstrap 3 Modal Structure -->
+            <div class="modal fade" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+
+                        <!-- Modal Header -->
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="infoModalLabel">Information: Adjusted Final Grade</h4>
+                            <button type="button" class="btn d2l-btn d2l-btn-icon d2l-btn-small" data-dismiss="modal" aria-label="Close">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" preserveAspectRatio="xMidYMid meet" focusable="false">
+                                    <path d="M14.708 13.29a1.008 1.008 0 0 1 0 1.42 1.014 1.014 0 0 1-1.42 0L9 10.42l-4.288 4.29a1.014 1.014 0 0 1-1.42 0 1.008 1.008 0 0 1 0-1.42L7.58 9 3.292 4.712a1.004 1.004 0 0 1 1.42-1.42L9 7.582l4.288-4.29a1.004 1.004 0 0 1 1.42 1.42L10.418 9z"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Modal Body -->
+                        <div class="modal-body">
+                            The value in the Adjusted Grade field is released to users as their Final Grade.
+                        </div>
+
+                        <!-- Modal Footer -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn d2l-btn d2l-btn-primary" data-dismiss="modal">OK</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>

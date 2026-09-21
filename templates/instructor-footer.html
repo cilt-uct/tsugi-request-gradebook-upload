@@ -31,6 +31,7 @@
     }
 
     $(function() {
+
         let fetch_grades = function(callback) {
             testPath('grades', false, callback);
         };
@@ -51,6 +52,250 @@
         };
 
         // fetch_grades(() => fetch_grade_setup(() => fetch_grade_categories(() => fetch_grade_values(() => fetch_grade_exemptions()))));
-        fetch_health();
+        // fetch_health();
+
+        (function($) {
+            var dropdownInstanceCount = 0;
+            var datepickerInstanceCount = 0;
+            var selectInstanceCount = 0;
+            var months = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+            var daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            $.fn.d2lDropdownMenu = function() {
+                return this.each(function() {
+                    var $root = $(this);
+                    if ($root.data('d2lDropdownMenuInitialized')) {
+                        return;
+                    }
+
+                    var instanceId = dropdownInstanceCount++;
+                    var namespace = '.d2lDropdownMenu' + instanceId;
+                    var $trigger = $root.find('.d2l-dropdown-trigger').first();
+                    var $menu = $root.find('.d2l-dropdown-menu').first();
+
+                    if (!$trigger.length) {
+                        $trigger = $root.find('#dropdownTrigger').first();
+                    }
+                    if (!$menu.length) {
+                        $menu = $root.find('#dropdownMenu').first();
+                    }
+                    if (!$trigger.length || !$menu.length) {
+                        return;
+                    }
+
+                    function openMenu() {
+                        $menu.addClass('is-open');
+                        $trigger.attr('aria-expanded', 'true');
+                    }
+
+                    function closeMenu() {
+                        $menu.removeClass('is-open');
+                        $trigger.attr('aria-expanded', 'false');
+                    }
+
+                    $trigger.on('click' + namespace, function(e) {
+                        e.stopPropagation();
+                        if ($menu.hasClass('is-open')) {
+                            closeMenu();
+                            return;
+                        }
+                        openMenu();
+                    });
+
+                    $(document).on('click' + namespace, function(e) {
+                        if (!$(e.target).closest($root).length) {
+                            closeMenu();
+                        }
+                    });
+
+                    $(document).on('keydown' + namespace, function(e) {
+                        if ((e.key === 'Escape' || e.keyCode === 27) && $menu.hasClass('is-open')) {
+                            closeMenu();
+                            $trigger.focus();
+                        }
+                    });
+
+                    $root.data('d2lDropdownMenuInitialized', true);
+                });
+            };
+
+            $.fn.d2lDatepicker = function() {
+                return this.each(function() {
+                    var $root = $(this);
+                    if ($root.data('d2lDatepickerInitialized')) {
+                        return;
+                    }
+
+                    var instanceId = datepickerInstanceCount++;
+                    var namespace = '.d2lDatepicker' + instanceId;
+                    var $trigger = $root.find('.d2l-datepicker-trigger').first();
+                    var $menu = $root.find('.d2l-datepicker-menu').first();
+                    var $input = $root.find('.d2l-datepicker-input').first();
+                    var $grid = $root.find('.d2l-calendar-grid').first();
+                    var $monthYearLabel = $root.find('.d2l-month-year').first();
+                    var $prevMonthBtn = $root.find('.d2l-datepicker-prev').first();
+                    var $nextMonthBtn = $root.find('.d2l-datepicker-next').first();
+                    var $todayBtn = $root.find('.d2l-datepicker-today').first();
+                    var $clearBtn = $root.find('.d2l-datepicker-clear').first();
+
+                    if (!$trigger.length) {
+                        $trigger = $root.find('#datepickerTrigger').first();
+                    }
+                    if (!$menu.length) {
+                        $menu = $root.find('#datepickerMenu').first();
+                    }
+                    if (!$input.length) {
+                        $input = $root.find('#dateInput').first();
+                    }
+                    if (!$grid.length) {
+                        $grid = $root.find('#calendarGrid').first();
+                    }
+                    if (!$monthYearLabel.length) {
+                        $monthYearLabel = $root.find('#monthYearLabel').first();
+                    }
+                    if (!$prevMonthBtn.length) {
+                        $prevMonthBtn = $root.find('#prevMonthBtn').first();
+                    }
+                    if (!$nextMonthBtn.length) {
+                        $nextMonthBtn = $root.find('#nextMonthBtn').first();
+                    }
+                    if (!$todayBtn.length) {
+                        $todayBtn = $root.find('#todayBtn').first();
+                    }
+                    if (!$clearBtn.length) {
+                        $clearBtn = $root.find('#clearBtn').first();
+                    }
+                    if (!$trigger.length || !$menu.length || !$input.length || !$grid.length || !$monthYearLabel.length) {
+                        return;
+                    }
+
+                    var today = new Date();
+                    var currentMonth = today.getMonth();
+                    var currentYear = today.getFullYear();
+                    var selectedDate = null;
+
+                    function formatDate(date) {
+                        return (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+                    }
+
+                    function closeDatepicker() {
+                        $menu.removeClass('is-open');
+                        $trigger.removeClass('active');
+                    }
+
+                    function openDatepicker() {
+                        $menu.addClass('is-open');
+                        $trigger.addClass('active');
+                        renderCalendar(currentMonth, currentYear);
+                    }
+
+                    function renderCalendar(month, year) {
+                        var firstDay = new Date(year, month, 1).getDay();
+                        var daysInMonth = new Date(year, month + 1, 0).getDate();
+                        var daysInPrevMonth = new Date(year, month, 0).getDate();
+                        var totalCells = firstDay + daysInMonth;
+                        var nextMonthDays = 42 - totalCells;
+
+                        $grid.empty();
+                        $monthYearLabel.text(months[month] + ' ' + year);
+
+                        daysOfWeek.forEach(function(day) {
+                            $grid.append('<div class="d2l-dow">' + day + '</div>');
+                        });
+
+                        for (var prevIndex = firstDay - 1; prevIndex >= 0; prevIndex--) {
+                            var prevDayNum = daysInPrevMonth - prevIndex;
+                            $grid.append('<div class="d2l-day muted empty">' + prevDayNum + '</div>');
+                        }
+
+                        for (var day = 1; day <= daysInMonth; day++) {
+                            var isSelected = selectedDate && selectedDate.getDate() === day && selectedDate.getMonth() === month && selectedDate.getFullYear() === year;
+                            var selectedClass = isSelected ? ' selected' : '';
+                            var isToday = new Date().getDate() === day && new Date().getMonth() === month && new Date().getFullYear() === year;
+                            var todayClass = isToday ? ' today' : '';
+                            $grid.append('<button type="button" class="d2l-day' + selectedClass + todayClass + '" data-date="' + year + '-' + (month + 1) + '-' + day + '">' + day + '</button>');
+                        }
+
+                        for (var nextIndex = 1; nextIndex <= nextMonthDays; nextIndex++) {
+                            $grid.append('<div class="d2l-day muted empty">' + nextIndex + '</div>');
+                        }
+                    }
+
+                    $trigger.on('click' + namespace, function(e) {
+                        e.stopPropagation();
+                        if ($menu.hasClass('is-open')) {
+                            closeDatepicker();
+                            return;
+                        }
+                        openDatepicker();
+                    });
+
+                    $prevMonthBtn.on('click' + namespace, function(e) {
+                        e.stopPropagation();
+                        currentMonth--;
+                        if (currentMonth < 0) {
+                            currentMonth = 11;
+                            currentYear--;
+                        }
+                        renderCalendar(currentMonth, currentYear);
+                    });
+
+                    $nextMonthBtn.on('click' + namespace, function(e) {
+                        e.stopPropagation();
+                        currentMonth++;
+                        if (currentMonth > 11) {
+                            currentMonth = 0;
+                            currentYear++;
+                        }
+                        renderCalendar(currentMonth, currentYear);
+                    });
+
+                    $grid.on('click' + namespace, '.d2l-day:not(.empty)', function() {
+                        var parts = $(this).attr('data-date').split('-');
+                        selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                        $input.val(formatDate(selectedDate));
+                        closeDatepicker();
+                    });
+
+                    $todayBtn.on('click' + namespace, function(e) {
+                        e.stopPropagation();
+                        selectedDate = new Date();
+                        currentMonth = selectedDate.getMonth();
+                        currentYear = selectedDate.getFullYear();
+                        $input.val(formatDate(selectedDate));
+                        closeDatepicker();
+                    });
+
+                    $clearBtn.on('click' + namespace, function(e) {
+                        e.stopPropagation();
+                        selectedDate = null;
+                        $input.val('');
+                        renderCalendar(currentMonth, currentYear);
+                    });
+
+                    $(document).on('click' + namespace, function(e) {
+                        if (!$(e.target).closest($root).length) {
+                            closeDatepicker();
+                        }
+                    });
+
+                    $(document).on('keydown' + namespace, function(e) {
+                        if ((e.key === 'Escape' || e.keyCode === 27) && $menu.hasClass('is-open')) {
+                            closeDatepicker();
+                            $trigger.focus();
+                        }
+                    });
+
+                    $root.data('d2lDatepickerInitialized', true);
+                });
+            };
+
+        })(jQuery);
+
+        $('.d2l-dropdown-wrapper').d2lDropdownMenu();
+        $('.d2l-datepicker-wrapper').d2lDatepicker();
     });
 </script>
